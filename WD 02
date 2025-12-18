@@ -1,0 +1,179 @@
+To build a stopwatch web application, you can use HTML, CSS, and JavaScript. HTML is used to structure the elements of the application. By implementing functions for starting, pausing, and resetting the stopwatch, as well as tracking and displaying lap times, users can accurately measure and record time intervals. With these technologies and functionalities, you can create an interactive and user-friendly stopwatch web application.
+
+
+
+
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Stopwatch Web Application</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(135deg, #0a2540, #00bcd4);
+            color: #fff;
+        }
+
+        .container {
+            background: #111;
+            padding: 30px 40px;
+            border-radius: 10px;
+            text-align: center;
+            width: 350px;
+        }
+
+        h1 {
+            margin-bottom: 10px;
+            font-size: 22px;
+        }
+
+        h2 {
+            margin-bottom: 20px;
+            font-size: 16px;
+            color: #00bcd4;
+        }
+
+        .time {
+            font-size: 40px;
+            margin-bottom: 20px;
+        }
+
+        .buttons {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 20px;
+        }
+
+        button {
+            flex: 1;
+            margin: 0 5px;
+            padding: 10px;
+            border: none;
+            border-radius: 5px;
+            font-size: 14px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        button:hover {
+            opacity: 0.8;
+        }
+
+        .start {
+            background: #4caf50;
+            color: #fff;
+        }
+
+        .pause {
+            background: #ff9800;
+            color: #fff;
+        }
+
+        .reset {
+            background: #f44336;
+            color: #fff;
+        }
+
+        .lap {
+            background: #2196f3;
+            color: #fff;
+        }
+
+        ul {
+            list-style: none;
+            max-height: 150px;
+            overflow-y: auto;
+            text-align: left;
+            margin-top: 10px;
+        }
+
+        ul li {
+            padding: 5px 0;
+            border-bottom: 1px solid #333;
+            font-size: 14px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+        <h1>Stopwatch</h1>
+        <h2>Web Application - Task 02</h2>
+        <div class="time" id="display">00:00:00</div>
+
+        <div class="buttons">
+            <button class="start" onclick="start()">Start</button>
+            <button class="pause" onclick="pause()">Pause</button>
+            <button class="reset" onclick="reset()">Reset</button>
+            <button class="lap" onclick="lap()">Lap</button>
+        </div>
+
+        <ul id="laps"></ul>
+    </div>
+
+    <script>
+        let startTime = 0;
+        let elapsedTime = 0;
+        let timerInterval;
+
+        function formatTime(time) {
+            let ms = Math.floor((time % 1000) / 10);
+            let sec = Math.floor((time / 1000) % 60);
+            let min = Math.floor((time / 60000) % 60);
+
+            return (
+                String(min).padStart(2, '0') + ":" +
+                String(sec).padStart(2, '0') + ":" +
+                String(ms).padStart(2, '0')
+            );
+        }
+
+        function start() {
+            if (timerInterval) return;
+
+            startTime = Date.now() - elapsedTime;
+            timerInterval = setInterval(() => {
+                elapsedTime = Date.now() - startTime;
+                document.getElementById("display").innerText = formatTime(elapsedTime);
+            }, 10);
+        }
+
+        function pause() {
+            clearInterval(timerInterval);
+            timerInterval = null;
+        }
+
+        function reset() {
+            clearInterval(timerInterval);
+            timerInterval = null;
+            elapsedTime = 0;
+            document.getElementById("display").innerText = "00:00:00";
+            document.getElementById("laps").innerHTML = "";
+        }
+
+        function lap() {
+            if (!timerInterval) return;
+
+            const lapTime = document.createElement("li");
+            lapTime.innerText = formatTime(elapsedTime);
+            document.getElementById("laps").appendChild(lapTime);
+        }
+    </script>
+
+</body>
+</html>
